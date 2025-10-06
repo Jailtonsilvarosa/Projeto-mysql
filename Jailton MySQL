@@ -1,0 +1,43 @@
+-- Criação da tabela Pessoa
+CREATE TABLE IF NOT EXISTS Pessoa (
+    CPF CHAR(11) NOT NULL,
+    Nome VARCHAR(255) NOT NULL,
+    Email VARCHAR(255) NOT NULL,
+    Telefone VARCHAR(20) NOT NULL,
+    PRIMARY KEY (CPF),
+    UNIQUE KEY CPF_UNIQUE (CPF),
+    UNIQUE KEY Email_UNIQUE (Email),
+    UNIQUE KEY Telefone_UNIQUE (Telefone)
+);
+-- Criação da tabela Locacao
+CREATE TABLE IF NOT EXISTS Locacao (
+    idlocacao INT NOT NULL AUTO_INCREMENT,
+    Data DATE,
+    Hora TIME,
+    Local VARCHAR(255),
+    CPF CHAR(11) NOT NULL,
+    PRIMARY KEY (idlocacao),
+    UNIQUE KEY CPF_UNIQUE (CPF),
+    CONSTRAINT fk_locacao_pessoa
+        FOREIGN KEY (CPF) REFERENCES Pessoa(CPF)
+);
+
+-- Criação da tabela Trajeto
+CREATE TABLE IF NOT EXISTS Trajeto (
+    idtrajeto INT NOT NULL AUTO_INCREMENT,
+    Data DATE,
+    Hora TIME,
+    idlocacao INT NOT NULL,
+    PRIMARY KEY (idtrajeto),
+    CONSTRAINT fk_trajeto_locacao
+        FOREIGN KEY (idlocacao) REFERENCES Locacao(idlocacao)
+);
+
+-- Criação da tabela Ciclomotor
+CREATE TABLE IF NOT EXISTS Ciclomotor (
+    idciclomotor INT NOT NULL AUTO_INCREMENT,
+    Nome VARCHAR(255) NOT NULL,
+    Ano YEAR,
+    Cor VARCHAR(50),
+    PRIMARY KEY (idciclomotor)
+);
